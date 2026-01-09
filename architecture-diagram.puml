@@ -1,0 +1,35 @@
+@startuml
+!define RECTANGLE class
+RECTANGLE UI
+RECTANGLE Config
+RECTANGLE Pronunciation
+RECTANGLE Timer
+RECTANGLE Results
+RECTANGLE FileInput
+RECTANGLE DBService
+
+UI --> Config : uses
+UI --> Pronunciation : uses
+UI --> Timer : uses
+UI --> Results : uses
+UI --> FileInput : uses
+Results --> DBService : (future)
+FileInput ..> DBService : (future)
+
+note right of UI
+  - Handles user flow
+  - Renders input, test, result
+end note
+note right of Config
+  - Timer, randomize, pause, input source
+end note
+note right of Pronunciation
+  - Uses browser SpeechSynthesis
+end note
+note right of FileInput
+  - Accepts .txt, .xlsx (future)
+end note
+note right of DBService
+  - Placeholder for future DB
+end note
+@enduml
